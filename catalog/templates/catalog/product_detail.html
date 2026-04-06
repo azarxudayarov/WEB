@@ -1,0 +1,133 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<style>
+    .product-details {
+        background: var(--card-bg);
+        border-radius: 20px;
+        padding: 3rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+    .product-title {
+        font-size: 2.5rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+        color: var(--text-color);
+    }
+    .product-price {
+        font-size: 2.5rem;
+        color: var(--primary);
+        font-weight: 700;
+        margin-bottom: 2rem;
+        display: inline-block;
+        background: rgba(59, 130, 246, 0.1);
+        padding: 0.5rem 1.5rem;
+        border-radius: 12px;
+    }
+    .comments-section {
+        margin-top: 3rem;
+    }
+    .comment-card {
+        background: #f1f5f9;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        transition: var(--transition);
+        border-left: 4px solid transparent;
+    }
+    .comment-card:hover {
+        background: #e2e8f0;
+        border-left-color: var(--primary);
+    }
+    .comment-author {
+        font-weight: 600;
+        color: var(--text-color);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .comment-date {
+        font-size: 0.85rem;
+        color: var(--secondary);
+    }
+    .comment-text {
+        margin-top: 0.5rem;
+        color: #334155;
+    }
+    .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+    }
+
+    /* Form Styles */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+    .form-control {
+        width: 100%;
+        padding: 0.75rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: var(--transition);
+        box-sizing: border-box;
+    }
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    .comment-form-card {
+        background: var(--card-bg);
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: var(--shadow);
+        margin-bottom: 2rem;
+    }
+</style>
+
+<div class="product-details animate-fade-in">
+    <div class="product-title">{{ product.name }}</div>
+    <div class="product-price">{{ product.price }} ₼</div>
+    <div style="font-size: 1.1rem; color: var(--secondary); line-height: 1.8;">{{ product.description|safe }}</div>
+</div>
+
+<div class="comment-form-card animate-fade-in" style="animation-delay: 100ms;">
+    <h3>Şərh Yaz</h3>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            {{ form.user_name }}
+        </div>
+        <div class="form-group">
+            {{ form.text }}
+        </div>
+        <button type="submit" class="btn" style="width: 100%;">Göndər</button>
+    </form>
+</div>
+
+<div class="comments-section animate-fade-in" style="animation-delay: 200ms;">
+    <h3>Şərhlər ({{ product.comments.count }})</h3>
+    {% for comment in product.comments.all %}
+    <div class="comment-card">
+        <div class="comment-author">
+            <div class="avatar">{{ comment.user_name|make_list|first }}</div>
+            {{ comment.user_name }}
+        </div>
+        <div class="comment-date">{{ comment.created_at|date:"d M Y, H:i" }}</div>
+        <div class="comment-text">{{ comment.text|safe }}</div>
+    </div>
+    {% empty %}
+    <p style="color: var(--secondary);">Hələ heç bir şərh yoxdur. İlk şərh yazan siz olun!</p>
+    {% endfor %}
+</div>
+{% endblock %}

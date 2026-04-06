@@ -1,0 +1,74 @@
+{% extends 'catalog/base.html' %}
+
+{% block content %}
+<style>
+    .hero {
+        text-align: center;
+        margin-bottom: 3rem;
+        animation: fadeIn 0.8s ease forwards;
+    }
+    .hero h1 {
+        font-size: 3rem;
+        background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+    }
+    .hero p {
+        color: var(--secondary);
+        font-size: 1.2rem;
+    }
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 2rem;
+    }
+    .card {
+        background: var(--card-bg);
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        opacity: 0;
+    }
+    .card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: var(--text-color);
+    }
+    .card-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin: 1rem 0;
+    }
+    .card-desc {
+        color: var(--secondary);
+        margin-bottom: 1.5rem;
+        flex-grow: 1;
+    }
+</style>
+
+<div class="hero">
+    <h1>Ən Son Məhsullar</h1>
+    <p>Axtardığınız hər şey bir yerdə, ən sərfəli qiymətə.</p>
+</div>
+
+<div class="grid">
+    {% for product in products %}
+    <div class="card animate-fade-in" style="animation-delay: {{ forloop.counter0|add:1 }}00ms;">
+        <div class="card-title">{{ product.name }}</div>
+        <div class="card-desc">{{ product.description|safe|truncatewords_html:15 }}</div>
+        <div class="card-price">{{ product.price }} ₼</div>
+        <a href="{% url 'catalog:product_detail' product.pk %}" class="btn" style="text-align: center;">Ətraflı Bax</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
